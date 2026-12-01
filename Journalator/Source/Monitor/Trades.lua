@@ -26,13 +26,17 @@ end
 
 function JournalatorTradesMonitorMixin:NewTrade()
   self.queuedTrade = {
-    moneyOut = 0,
+    moneyOut = GetPlayerTradeMoney(),
     moneyIn = 0,
     itemsOut = {},
     itemsIn = {},
     player = GetUnitName("NPC", true),
     source = Journalator.State.Source,
   }
+
+  self:UpdateItemsOut()
+  self:UpdateItemsIn()
+  self:UpdateMoneyIn()
 end
 
 function JournalatorTradesMonitorMixin:UpdateItemsOut()
@@ -61,6 +65,10 @@ function JournalatorTradesMonitorMixin:UpdateItemsIn()
   self.queuedTrade.itemsIn = itemsIn
 end
 
+function JournalatorTradesMonitorMixin:UpdateMoneyIn()
+  self.queuedTrade.moneyIn = GetTargetTradeMoney()
+end
+
 function JournalatorTradesMonitorMixin:OnEvent(eventName, ...)
   if eventName == "TRADE_SHOW" then
     self:NewTrade()
@@ -76,7 +84,7 @@ function JournalatorTradesMonitorMixin:OnEvent(eventName, ...)
       end
 
     elseif eventName == "TRADE_MONEY_CHANGED" then
-      self.queuedTrade.moneyIn = GetTargetTradeMoney()
+      self:UpdateMoneyIn()
 
     elseif eventName == "TRADE_PLAYER_ITEM_CHANGED" then
       self:UpdateItemsOut()
