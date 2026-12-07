@@ -12,7 +12,7 @@ local function ProcessItemInfo(vendorItemID, isRefund)
   local vendorItemInfo = C_PerksProgram.GetVendorItemInfo(vendorItemID)
   local item = Item:CreateFromItemID(vendorItemInfo.itemID)
   item:ContinueOnItemLoad(function()
-    local name, link = GetItemInfo(vendorItemInfo.itemID)
+    local name, link = C_Item.GetItemInfo(vendorItemInfo.itemID)
     Journalator.Debug.Message("journalator trading post link", link)
     Journalator.AddToLogs({ TradingPostVendoring = {
       {
